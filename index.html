@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cornerstone Construction | Excellence in Home Finishes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; transition: background-color 0.5s ease; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dark .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+
+        @keyframes ken-burns {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .animate-ken-burns { animation: ken-burns 30s ease-in-out infinite; }
+
+        @keyframes pulse-whatsapp {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .animate-pulse-whatsapp { animation: pulse-whatsapp 2s infinite; }
+
+        .hero-title {
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        body:not(.dark) .hero-title {
+            color: #0f172a;
+            text-shadow: none;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding-bottom: 2rem;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .video-overlay {
+            background: linear-gradient(to bottom, rgba(2, 6, 23, 0.7) 0%, rgba(2, 6, 23, 0.3) 50%, rgba(2, 6, 23, 0.9) 100%);
+        }
+        body:not(.dark) .video-overlay {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.9) 100%);
+        }
+        
+        .service-hover:hover {
+            transform: translateY(-10px);
+            border-color: #3B82F6;
+        }
+    </style>
+</head>
+<body class="dark bg-slate-950 text-slate-900 dark:text-white transition-colors duration-500">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 sm:top-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div id="nav-container" class="flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow-2xl border transition-all bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-white/10 backdrop-blur-xl">
+                <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-10 h-10 bg-[#3B82F6] rounded-xl flex items-center justify-center text-white font-black shadow-lg transform group-hover:rotate-12 transition-transform">
+                        CC
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="nav-brand" class="font-black text-sm sm:text-xl tracking-tighter uppercase leading-none text-slate-900 dark:text-white">
+                            CORNERSTONE <span class="text-[#3B82F6]">CONSTRUCTION</span>
+                        </span>
+                        <span id="nav-sub" class="text-[7px] sm:text-[9px] font-bold tracking-[0.3em] uppercase opacity-60 text-slate-900 dark:text-white text-nowrap">Luxury Home Finishes</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-[11px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-[#3B82F6] transition-colors">Home</a>
+                    <a href="#services" class="text-[11px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-[#3B82F6] transition-colors">Services</a>
+                    <a href="#about" class="text-[11px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-[#3B82F6] transition-colors">About</a>
+                    <a href="#contact" class="text-[11px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-[#3B82F6] transition-colors">Contacts</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="w-12 h-6 rounded-full border p-1 transition-all duration-500 flex items-center shadow-inner bg-slate-800 border-white/20 justify-end">
+                        <div class="w-4 h-4 rounded-full flex items-center justify-center transition-all duration-500 shadow-md bg-blue-500">
+                            <i data-lucide="moon" class="w-[10px] h-[10px] text-white hidden dark:block"></i>
+                            <i data-lucide="sun" class="w-[10px] h-[10px] text-yellow-500 block dark:hidden"></i>
+                        </div>
+                    </button>
+
+                    <a href="tel:0682744618" class="px-6 py-3 bg-[#3B82F6] text-white rounded-xl font-bold hover:scale-105 transition-all shadow-lg uppercase text-[11px] tracking-widest active:scale-95">
+                        Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button id="menu-toggle" class="text-slate-900 dark:text-white p-2">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden mx-4 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl p-8 shadow-2xl">
+            <div class="flex flex-col space-y-6 text-center">
+                <a href="#home" class="mobile-link text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">Home</a>
+                <a href="#services" class="mobile-link text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">Services</a>
+                <a href="#about" class="mobile-link text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">About</a>
+                <a href="#contact" class="mobile-link text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">Contacts</a>
+                <a href="tel:0682744618" class="bg-[#3B82F6] text-white py-4 rounded-xl font-black text-center uppercase text-xs tracking-widest shadow-xl">
+                    068 274 4618
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 z-10 video-overlay"></div>
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover animate-ken-burns" alt="High-end construction">
+        </div>
+        
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 text-center lg:text-left pt-24 lg:pt-0">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 bg-white/10 dark:bg-[#3B82F6]/10 border border-slate-200 dark:border-[#3B82F6]/20 rounded-full backdrop-blur-md animate-fade-up" style="animation-delay: 0.2s">
+                    <span class="w-2 h-2 bg-[#3B82F6] rounded-full"></span>
+                    <span class="text-[#3B82F6] dark:text-[#3B82F6] text-[10px] font-black uppercase tracking-[0.3em]">Turning so-so into whoa!</span>
+                </div>
+                
+                <h1 class="hero-title text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-[0.9] animate-fade-up" style="animation-delay: 0.4s">
+                    Excellence <br>
+                    <span class="text-[#3B82F6]">Defined</span> <br>
+                    By Finish.
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed text-slate-700 dark:text-slate-300 px-4 sm:px-0 animate-fade-up" style="animation-delay: 0.6s">
+                    Established on the belief that the rejected stone becomes the cornerstone. We transform ordinary properties into stunning, durable luxury spaces across South Africa.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-6 px-4 sm:px-0 animate-fade-up" style="animation-delay: 0.8s">
+                    <a href="#services" class="px-10 py-5 bg-[#3B82F6] text-white font-black rounded-2xl shadow-2xl hover:brightness-110 hover:-translate-y-1 transition-all flex items-center justify-center uppercase tracking-widest text-xs">
+                        Our Finishes <i data-lucide="chevron-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" class="px-10 py-5 glass-card font-black rounded-2xl border border-slate-900/10 dark:border-white/10 transition-all uppercase tracking-widest text-xs flex items-center justify-center text-slate-900 dark:text-white hover:bg-[#3B82F6]/10 active:scale-95 backdrop-blur-md">
+                        Request Quote
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden lg:block relative animate-fade-up" style="animation-delay: 1s">
+                <div class="relative z-10 rounded-[4rem] overflow-hidden shadow-2xl border border-white/20 transform rotate-2 hover:rotate-0 transition-all duration-1000 aspect-square group bg-white dark:bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Luxury exterior" class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-12 left-12 right-12 text-left">
+                        <p class="text-3xl font-black uppercase tracking-tighter text-white">Stunning Results</p>
+                        <p class="text-xs text-[#3B82F6] font-bold uppercase tracking-widest mt-1">Gamazine & Glamourcoat Specialists</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-[#3B82F6]/20 blur-[100px] rounded-full opacity-50"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 sm:py-32 bg-slate-50 dark:bg-slate-900 transition-colors duration-500 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-16 sm:mb-24">
+                <h2 class="text-[#3B82F6] font-black tracking-[0.4em] uppercase text-[11px]">Specialist Applications</h2>
+                <h3 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase text-slate-900 dark:text-white leading-tight">
+                    Premium Wall <br> Finishes.
+                </h3>
+                <div class="w-24 h-2 bg-[#3B82F6] mx-auto rounded-full opacity-50 mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Gamazine -->
+                <div class="glass-card p-10 rounded-[3rem] border-l-[12px] border-[#3B82F6] bg-white dark:bg-slate-800/50 shadow-2xl text-left flex flex-col h-full service-hover transition-all duration-500">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-100 dark:bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 text-[#3B82F6] shadow-sm">
+                        <i data-lucide="layout" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-4 uppercase tracking-tighter text-slate-900 dark:text-white">Gamazine Application</h4>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed mb-8 flex-grow">A textured, weather-resistant wall finish ideal for both interior and exterior walls. Provides a modern, high-durability aesthetic.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#3B82F6]"></i> Low Maintenance</div>
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#3B82F6]"></i> UV & Weather Resistant</div>
+                    </div>
+                </div>
+
+                <!-- Glamourcoat -->
+                <div class="glass-card p-10 rounded-[3rem] border-l-[12px] border-emerald-500 bg-white dark:bg-slate-800/50 shadow-2xl text-left flex flex-col h-full service-hover transition-all duration-500">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 dark:bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 text-emerald-500 shadow-sm">
+                        <i data-lucide="sparkles" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-4 uppercase tracking-tighter text-slate-900 dark:text-white">Glamourcoat Coating</h4>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed mb-8 flex-grow">A premium decorative coating that offers an elegant, polished look. Perfect for feature walls and high-end residential interiors.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Luxury Polished Finish</div>
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Property Value Enhancer</div>
+                    </div>
+                </div>
+
+                <!-- Professional Labour -->
+                <div class="glass-card p-10 rounded-[3rem] border-l-[12px] border-amber-500 bg-white dark:bg-slate-800/50 shadow-2xl text-left flex flex-col h-full service-hover transition-all duration-500">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-amber-100 dark:bg-amber-500/10 rounded-2xl flex items-center justify-center mb-8 text-amber-500 shadow-sm">
+                        <i data-lucide="user-check" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-4 uppercase tracking-tighter text-slate-900 dark:text-white">Professional Labour</h4>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed mb-8 flex-grow">Our highly skilled team ensures flawless application and neat workmanship, focusing on timely completion and tidy sites.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Skilled Installers</div>
+                        <div class="flex items-center gap-3 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Neat Workmanship</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 sm:py-32 bg-white dark:bg-slate-950 transition-colors duration-500 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="space-y-10 text-center lg:text-left">
+                    <div class="space-y-6">
+                        <h2 class="text-[#3B82F6] font-black uppercase tracking-[0.4em] text-[12px]">Our Legacy</h2>
+                        <h3 class="text-4xl sm:text-6xl font-black uppercase tracking-tighter text-slate-900 dark:text-white leading-tight">Integrity in Every <br>Square Meter.</h3>
+                        <div class="w-24 h-2 bg-[#3B82F6] rounded-full opacity-50 mx-auto lg:mx-0"></div>
+                    </div>
+                    
+                    <div class="space-y-6 text-slate-600 dark:text-slate-400 font-medium leading-relaxed text-base sm:text-lg">
+                        <p>
+                            Cornerstone Construction is a specialist finishing company dedicated to delivering high-end residential and commercial wall coatings across South Africa.
+                        </p>
+                        <p>
+                            We operate with a mission to deliver premium finishes at fair prices, backed by skilled labour and a commitment to customer satisfaction. We don’t just paint walls — we create lasting impressions.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-8 glass-card rounded-[2.5rem] border-l-4 border-[#3B82F6] bg-slate-50 dark:bg-white/5 text-left shadow-lg">
+                            <i data-lucide="award" class="text-[#3B82F6] mb-4 w-8 h-8"></i>
+                            <h4 class="font-black uppercase text-xs tracking-widest text-slate-900 dark:text-white">Quality Craft</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Durable finishes that withstand the test of time.</p>
+                        </div>
+                        <div class="p-8 glass-card rounded-[2.5rem] border-l-4 border-emerald-500 bg-slate-50 dark:bg-white/5 text-left shadow-lg">
+                            <i data-lucide="users" class="text-emerald-500 mb-4 w-8 h-8"></i>
+                            <h4 class="font-black uppercase text-xs tracking-widest text-slate-900 dark:text-white">Trust Growth</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">We grow through referrals and excellent results.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 sm:p-14 rounded-[3.5rem] border border-slate-200 dark:border-white/10 relative overflow-hidden bg-slate-50 dark:bg-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+                    <h4 class="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-10 flex items-center gap-4">
+                        <i data-lucide="shield-check" class="text-[#3B82F6] w-8 h-8"></i> Core Values
+                    </h4>
+                    <ul class="space-y-8">
+                        <li class="flex items-start gap-6 border-b border-slate-200 dark:border-white/5 pb-6 last:border-0">
+                            <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center shrink-0 text-[#3B82F6]">1</div>
+                            <div>
+                                <span class="text-[11px] font-black uppercase tracking-widest text-[#3B82F6] mb-1 block">Workmanship</span>
+                                <span class="text-slate-700 dark:text-white font-medium text-sm">Superior quality control in every application.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-6 border-b border-slate-200 dark:border-white/5 pb-6 last:border-0">
+                            <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center shrink-0 text-[#3B82F6]">2</div>
+                            <div>
+                                <span class="text-[11px] font-black uppercase tracking-widest text-[#3B82F6] mb-1 block">Reliability</span>
+                                <span class="text-slate-700 dark:text-white font-medium text-sm">Punctual service and professional conduct.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-6 border-b border-slate-200 dark:border-white/5 pb-6 last:border-0">
+                            <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center shrink-0 text-[#3B82F6]">3</div>
+                            <div>
+                                <span class="text-[11px] font-black uppercase tracking-widest text-[#3B82F6] mb-1 block">Honesty</span>
+                                <span class="text-slate-700 dark:text-white font-medium text-sm">Transparent quotes and professional integrity.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 sm:py-32 bg-slate-50 dark:bg-slate-900 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16 sm:mb-24">
+                <h2 class="text-[#3B82F6] font-black tracking-[0.4em] uppercase text-[11px]">Field Proof</h2>
+                <h3 class="text-4xl sm:text-6xl font-black uppercase tracking-tighter text-slate-900 dark:text-white leading-tight">Client Satisfaction.</h3>
+                <div class="w-24 h-2 bg-[#3B82F6] mx-auto rounded-full mt-4 opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Testimonial 1 -->
+                <div class="glass-card p-10 rounded-[3rem] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col justify-between shadow-xl hover:shadow-[#3B82F6]/10 transition-shadow">
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-10 text-lg leading-relaxed">"My house looks brand new. The Gamazine finish is beautiful and professional. Their attention to detail is unmatched."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#3B82F6] rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">TM</div>
+                        <div>
+                            <p class="font-black text-slate-900 dark:text-white uppercase text-xs">Thabo M.</p>
+                            <p class="text-[#3B82F6] text-[10px] font-bold uppercase tracking-widest">Gauteng Region</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="glass-card p-10 rounded-[3rem] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col justify-between shadow-xl hover:shadow-[#3B82F6]/10 transition-shadow">
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-10 text-lg leading-relaxed">"Excellent service, neat work and fast response. Highly recommended for any luxury home upgrade."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">NK</div>
+                        <div>
+                            <p class="font-black text-slate-900 dark:text-white uppercase text-xs">Nomsa K.</p>
+                            <p class="text-emerald-500 text-[10px] font-bold uppercase tracking-widest">Limpopo Region</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="glass-card p-10 rounded-[3rem] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col justify-between shadow-xl hover:shadow-[#3B82F6]/10 transition-shadow">
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-10 text-lg leading-relaxed">"Affordable for the quality they deliver. Premium results that have completely changed the feel of my home."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-xl uppercase">SD</div>
+                        <div>
+                            <p class="font-black text-slate-900 dark:text-white uppercase text-xs">Sibusiso D.</p>
+                            <p class="text-amber-500 text-[10px] font-bold uppercase tracking-widest">Mpumalanga Region</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white dark:bg-slate-950 transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 class="text-[#3B82F6] font-black tracking-[0.4em] uppercase text-[11px] mb-4 text-center">Support Portal</h2>
+            <h3 class="text-4xl sm:text-6xl font-black uppercase tracking-tighter mb-16 text-center text-slate-900 dark:text-white leading-none">Frequently Asked.</h3>
+            
+            <div class="space-y-6">
+                <!-- FAQ Item -->
+                <div class="faq-item glass-card rounded-[2.5rem] border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/40 shadow-sm transition-all duration-300">
+                    <button class="faq-btn w-full text-left p-8 sm:p-10 flex justify-between items-center hover:bg-white dark:hover:bg-white/5 transition-colors">
+                        <span class="font-bold text-sm sm:text-base uppercase tracking-tight text-slate-800 dark:text-white pr-6">What exactly is Gamazine?</span>
+                        <div class="faq-icon transition-transform duration-500 shrink-0 bg-[#3B82F6]/10 p-2 rounded-full"><i data-lucide="plus" class="text-[#3B82F6] w-6 h-6"></i></div>
+                    </button>
+                    <div class="faq-content px-8 sm:px-10 pt-0 text-slate-600 dark:text-slate-400 text-sm font-medium border-t border-slate-100 dark:border-white/5">
+                        <p class="pt-8 leading-relaxed">Gamazine is a high-performance textured wall coating. It is made from quartz and other minerals to provide a decorative, weather-resistant finish that lasts significantly longer than traditional paint.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item -->
+                <div class="faq-item glass-card rounded-[2.5rem] border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/40 shadow-sm transition-all duration-300">
+                    <button class="faq-btn w-full text-left p-8 sm:p-10 flex justify-between items-center hover:bg-white dark:hover:bg-white/5 transition-colors">
+                        <span class="font-bold text-sm sm:text-base uppercase tracking-tight text-slate-800 dark:text-white pr-6">Can these finishes be applied on exterior walls?</span>
+                        <div class="faq-icon transition-transform duration-500 shrink-0 bg-[#3B82F6]/10 p-2 rounded-full"><i data-lucide="plus" class="text-[#3B82F6] w-6 h-6"></i></div>
+                    </button>
+                    <div class="faq-content px-8 sm:px-10 pt-0 text-slate-600 dark:text-slate-400 text-sm font-medium border-t border-slate-100 dark:border-white/5">
+                        <p class="pt-8 leading-relaxed">Yes, absolutely. Gamazine is specifically engineered for exterior resilience. It handles harsh sunlight, rain, and temperature changes without peeling or fading like standard exterior paints often do.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item -->
+                <div class="faq-item glass-card rounded-[2.5rem] border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/40 shadow-sm transition-all duration-300">
+                    <button class="faq-btn w-full text-left p-8 sm:p-10 flex justify-between items-center hover:bg-white dark:hover:bg-white/5 transition-colors">
+                        <span class="font-bold text-sm sm:text-base uppercase tracking-tight text-slate-800 dark:text-white pr-6">Do you provide your services nationwide?</span>
+                        <div class="faq-icon transition-transform duration-500 shrink-0 bg-[#3B82F6]/10 p-2 rounded-full"><i data-lucide="plus" class="text-[#3B82F6] w-6 h-6"></i></div>
+                    </button>
+                    <div class="faq-content px-8 sm:px-10 pt-0 text-slate-600 dark:text-slate-400 text-sm font-medium border-t border-slate-100 dark:border-white/5">
+                        <p class="pt-8 leading-relaxed">We primarily serve the major regions of South Africa. Please contact us with your location details to confirm our team's availability in your specific area.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contact" class="py-24 bg-slate-50 dark:bg-slate-900 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div class="space-y-12 text-center lg:text-left">
+                <div class="space-y-6">
+                    <h2 class="text-[#3B82F6] font-black uppercase tracking-[0.4em] text-[12px]">Get In Touch</h2>
+                    <h3 class="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-[0.8] text-slate-900 dark:text-white">
+                        Connect <br>
+                        <span class="text-[#3B82F6]">Direct.</span> <br>
+                        Start Now.
+                    </h3>
+                </div>
+                
+                <div class="space-y-10 max-w-md mx-auto lg:mx-0">
+                    <a href="tel:0682744618" class="flex items-center space-x-6 group cursor-pointer text-left">
+                        <div class="w-16 h-16 glass-card rounded-[2rem] flex items-center justify-center text-[#3B82F6] bg-white dark:bg-slate-800/50 group-hover:bg-[#3B82F6] group-hover:text-white group-hover:-translate-y-2 transition-all shadow-xl border border-slate-200 dark:border-white/10">
+                            <i data-lucide="phone-call" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Direct Line</p>
+                            <p class="text-2xl font-black text-slate-900 dark:text-white leading-none">068 274 4618</p>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/27688853291" class="flex items-center space-x-6 group cursor-pointer text-left">
+                        <div class="w-16 h-16 glass-card rounded-[2rem] flex items-center justify-center text-emerald-500 bg-white dark:bg-slate-800/50 group-hover:bg-emerald-500 group-hover:text-white group-hover:-translate-y-2 transition-all shadow-xl border border-slate-200 dark:border-white/10">
+                            <i data-lucide="message-circle" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Quick WhatsApp</p>
+                            <p class="text-2xl font-black text-slate-900 dark:text-white leading-none">068 885 3291</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="glass-card p-10 sm:p-16 rounded-[4rem] shadow-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 text-left">
+                <form id="contact-form" class="space-y-6">
+                    <h4 class="text-3xl font-black mb-10 uppercase tracking-tighter text-slate-900 dark:text-white text-center lg:text-left">Project Quote</h4>
+                    
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full glass-card bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 rounded-2xl p-6 outline-none focus:ring-4 focus:ring-[#3B82F6]/30 text-slate-900 dark:text-white font-medium transition-all" required>
+                        <input type="tel" placeholder="Mobile Number" class="w-full glass-card bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 rounded-2xl p-6 outline-none focus:ring-4 focus:ring-[#3B82F6]/30 text-slate-900 dark:text-white font-medium transition-all" required>
+                        <select class="w-full glass-card bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 rounded-2xl p-6 outline-none focus:ring-4 focus:ring-[#3B82F6]/30 text-slate-900 dark:text-white font-bold uppercase text-xs tracking-widest appearance-none cursor-pointer">
+                            <option>Gamazine Finish</option>
+                            <option>Glamourcoat Finish</option>
+                            <option>Labour Only</option>
+                            <option>Other Enquiry</option>
+                        </select>
+                        <textarea placeholder="Tell us about your home and location..." rows="4" class="w-full glass-card bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 rounded-2xl p-6 outline-none focus:ring-4 focus:ring-[#3B82F6]/30 text-slate-900 dark:text-white font-medium transition-all" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-[#3B82F6] text-white font-black py-7 rounded-[2.5rem] shadow-2xl hover:brightness-110 hover:-translate-y-1 transition-all uppercase tracking-[0.4em] text-[11px] active:scale-95">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 sm:py-24 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-white/5 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center lg:text-left grid lg:grid-cols-2 items-center gap-12">
+            <div>
+                <div class="flex items-center space-x-4 mb-8 justify-center lg:justify-start">
+                    <div class="w-14 h-14 bg-[#3B82F6] rounded-2xl flex items-center justify-center text-white font-black shadow-xl">CC</div>
+                    <h4 class="text-3xl font-black tracking-tighter uppercase text-slate-900 dark:text-white leading-none">CORNERSTONE</h4>
+                </div>
+                <p class="text-[11px] font-bold opacity-60 text-slate-600 dark:text-white max-w-sm mx-auto lg:mx-0 leading-relaxed uppercase tracking-widest italic">
+                    "From So-So to Whoa! Luxury finishes that stand the test of time."
+                </p>
+            </div>
+            <div class="text-center lg:text-right space-y-6">
+                <p class="text-[11px] font-bold opacity-60 text-slate-600 dark:text-white uppercase tracking-widest">© 2026 CORNERSTONE CONSTRUCTION. ALL RIGHTS RESERVED.</p>
+                <div class="flex items-center justify-center lg:justify-end space-x-6">
+                    <span class="text-[9px] uppercase tracking-[0.4em] text-[#3B82F6] font-black px-3 py-1 bg-[#3B82F6]/10 rounded-full">Premium</span>
+                    <span class="text-[9px] uppercase tracking-[0.4em] text-emerald-500 font-black px-3 py-1 bg-emerald-500/10 rounded-full">Durable</span>
+                    <span class="text-[9px] uppercase tracking-[0.4em] text-amber-500 font-black px-3 py-1 bg-amber-500/10 rounded-full">Reliable</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/27688853291" target="_blank" class="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-[100] bg-[#25D366] text-white w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all animate-pulse-whatsapp group">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="sm:w-[42px] sm:h-[42px]">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.446 4.432-9.877 9.888-9.877 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.881-9.886 9.881zM21.158 2.808A11.087 11.087 0 0012.046 0C5.435 0 .058 5.377.056 11.99c0 2.112.551 4.174 1.598 6.01L0 24l6.15-1.613a11.047 11.047 0 005.89 1.666h.005c6.612 0 11.987-5.379 11.99-11.99a11.044 11.044 0 00-3.282-7.882z" />
+        </svg>
+    </a>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        themeBtn.onclick = () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            themeBtn.className = `w-12 h-6 rounded-full border p-1 transition-all duration-500 flex items-center shadow-inner ${isDark ? 'bg-slate-800 border-white/20 justify-end' : 'bg-blue-100 border-blue-200 justify-start'}`;
+        };
+
+        // Scroll Logic for Navbar
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            const container = document.getElementById('nav-container');
+            if (window.scrollY > 50) {
+                nav.classList.remove('sm:top-4');
+                nav.classList.add('top-0');
+                container.classList.add('bg-white/95', 'dark:bg-slate-900/95');
+                container.classList.remove('py-3', 'sm:py-4');
+                container.classList.add('py-2');
+            } else {
+                nav.classList.add('sm:top-4');
+                nav.classList.remove('top-0');
+                container.classList.remove('bg-white/95', 'dark:bg-slate-900/95');
+                container.classList.add('py-3', 'sm:py-4');
+                container.classList.remove('py-2');
+            }
+        };
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.onclick = () => mobileMenu.classList.add('hidden');
+        });
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.onclick = () => {
+                const parent = btn.parentElement;
+                const isActive = parent.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                if (!isActive) parent.classList.add('active');
+            };
+        });
+
+        // Contact Form Submission
+        document.getElementById('contact-form').onsubmit = (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button');
+            
+            btn.innerText = "Transmitting...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                form.innerHTML = `
+                    <div class="text-center py-20 animate-fade-in">
+                        <i data-lucide="check-circle" class="w-16 h-16 text-emerald-500 mx-auto mb-8 animate-bounce"></i>
+                        <h4 class="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Request Received</h4>
+                        <p class="text-slate-500 mt-2 font-medium">Thank you. Our finish consultant will contact you within business hours.</p>
+                        <button onclick="location.reload()" class="mt-8 text-[#3B82F6] font-bold uppercase text-[10px] tracking-widest border-b border-[#3B82F6]">New Request</button>
+                    </div>
+                `;
+                lucide.createIcons();
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
